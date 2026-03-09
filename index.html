@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<input type="number" id="minutes" placeholder="Enter minutes">
+<button onclick="calculate()">Check</button>
+
+<p id="result"></p>
+
+<script>
+function calculate() {
+    let minutes = document.getElementById("minutes").value;
+    let now = new Date();
+    let past = new Date(now.getTime() - minutes * 60000);
+
+    document.getElementById("result").innerText =
+        minutes + " minutes ago was " + past.toLocaleTimeString();
+}
+</script>
+
+</body>
+</html>
